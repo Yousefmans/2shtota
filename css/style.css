@@ -1,0 +1,1063 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+    radial-gradient(circle at top,#ff1744,#120005 45%,#000);
+    color:white;
+}
+
+/* الخلفية والقلوب */
+
+#hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+    color:#ff1744;
+    animation:heartMove linear infinite;
+    opacity:.8;
+}
+
+@keyframes heartMove{
+
+    0%{
+        transform:translateY(110vh) scale(.5) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-20vh) scale(1.5) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+
+/* شاشة البداية */
+
+.intro{
+
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    z-index:5;
+
+}
+
+
+.title{
+
+    font-size:55px;
+    font-weight:900;
+    color:#fff;
+
+    text-shadow:
+    0 0 10px #ff1744,
+    0 0 30px #ff1744;
+
+    animation:pulse 2s infinite;
+
+}
+
+
+.intro h2{
+
+    margin-top:20px;
+    font-size:45px;
+
+}
+
+
+.intro h3{
+
+    font-size:35px;
+    color:#ffb3c1;
+
+}
+
+
+
+@keyframes pulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.08);
+    }
+
+}
+
+
+
+/* الزر */
+
+button{
+
+    margin-top:35px;
+    padding:18px 45px;
+
+    border:none;
+    border-radius:50px;
+
+    background:
+    linear-gradient(45deg,#ff0033,#ff3366);
+
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 20px #ff1744;
+
+    transition:.4s;
+
+}
+
+
+button:hover{
+
+    transform:scale(1.1);
+
+    box-shadow:
+    0 0 40px #ff1744;
+
+}
+
+
+
+/* القسم الرئيسي */
+
+#main{
+
+    display:none;
+
+    min-height:100vh;
+
+    padding:40px 20px;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+
+.glass{
+
+    max-width:750px;
+
+    margin:auto;
+
+    padding:40px;
+
+    border-radius:35px;
+
+    background:
+    rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:
+    1px solid rgba(255,255,255,.2);
+
+    box-shadow:
+    0 0 50px rgba(255,0,60,.4);
+
+}
+
+
+.glass h1{
+
+    font-size:40px;
+
+    color:#ffccd5;
+
+}
+
+
+.typing{
+
+    margin-top:25px;
+
+    font-size:24px;
+
+    line-height:2.2;
+
+    white-space:pre-line;
+
+}
+/* الكعكة */
+
+.cake{
+
+    width:260px;
+    height:220px;
+
+    margin:60px auto 20px;
+
+    position:relative;
+
+}
+
+
+.plate{
+
+    position:absolute;
+
+    bottom:0;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:280px;
+
+    height:25px;
+
+    background:#eee;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 20px white;
+
+}
+
+
+
+.cake1{
+
+    position:absolute;
+
+    bottom:25px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:220px;
+
+    height:120px;
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #8b0000,
+    #ff1744,
+    #8b0000
+    );
+
+    border-radius:
+
+    20px 20px 10px 10px;
+
+    box-shadow:
+
+    inset 0 -20px rgba(0,0,0,.3),
+
+    0 0 30px #ff1744;
+
+}
+
+
+
+.cream{
+
+    position:absolute;
+
+    bottom:130px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:230px;
+
+    height:35px;
+
+    background:#fff;
+
+    border-radius:50%;
+
+}
+
+
+
+.cream:before,
+.cream:after{
+
+    content:"";
+
+    position:absolute;
+
+    width:25px;
+
+    height:40px;
+
+    background:white;
+
+    border-radius:50%;
+
+    bottom:-20px;
+
+}
+
+
+.cream:before{
+
+    left:40px;
+
+}
+
+
+.cream:after{
+
+    right:40px;
+
+}
+
+
+
+
+/* الشمعة */
+
+.candle{
+
+    position:absolute;
+
+    bottom:165px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:20px;
+
+    height:70px;
+
+    background:
+
+    repeating-linear-gradient(
+
+    45deg,
+
+    #fff,
+
+    #fff 10px,
+
+    #ff1744 10px,
+
+    #ff1744 20px
+
+    );
+
+    border-radius:5px;
+
+}
+
+
+.flame{
+
+    position:absolute;
+
+    width:25px;
+
+    height:35px;
+
+    background:
+
+    radial-gradient(
+
+    circle at bottom,
+
+    yellow,
+
+    orange,
+
+    red
+
+    );
+
+    border-radius:50% 50% 50% 0;
+
+    transform:rotate(-45deg);
+
+    top:-35px;
+
+    left:-3px;
+
+    animation:flame 1s infinite;
+
+    box-shadow:
+
+    0 0 25px orange;
+
+}
+
+
+
+@keyframes flame{
+
+    0%,100%{
+
+        transform:
+        rotate(-45deg)
+        scale(1);
+
+    }
+
+
+    50%{
+
+        transform:
+        rotate(-35deg)
+        scale(1.2);
+
+    }
+
+}
+
+
+
+/* الرسالة النهائية */
+
+#finalMessage{
+
+    display:none;
+
+    max-width:700px;
+
+    margin:40px auto;
+
+    padding:35px;
+
+    background:
+
+    rgba(255,0,50,.15);
+
+    border-radius:30px;
+
+    border:
+
+    1px solid rgba(255,255,255,.2);
+
+    animation:showMessage 2s;
+
+}
+
+
+#finalMessage h1{
+
+    color:#ffd700;
+
+    font-size:45px;
+
+}
+
+
+
+#finalMessage p{
+
+    font-size:25px;
+
+    line-height:2;
+
+}
+
+
+
+@keyframes showMessage{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* الفوتر */
+
+footer{
+
+    margin-top:80px;
+
+    color:#ffb3c1;
+
+    font-size:20px;
+
+}
+
+/* تأثير الإضاءة حول العناصر */
+
+.glass:hover{
+
+    box-shadow:
+    0 0 70px rgba(255,0,60,.7);
+
+    transition:.5s;
+
+}
+
+
+
+/* حركة ظهور العناصر */
+
+.fadeIn{
+
+    animation:
+    fadeIn 2s ease;
+
+}
+
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/* تحسين شكل النص */
+
+.typing{
+
+    text-shadow:
+
+    0 0 10px rgba(255,255,255,.5);
+
+}
+
+
+
+/* نجوم صغيرة بالخلفية */
+
+.star{
+
+    position:fixed;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:stars 5s infinite;
+
+}
+
+
+
+@keyframes stars{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(.5);
+
+    }
+
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.5);
+
+    }
+
+
+    100%{
+
+        opacity:0;
+
+        transform:scale(.5);
+
+    }
+
+}
+
+
+
+/* تحسين زر المفاجأة */
+
+#wish{
+
+    background:
+
+    linear-gradient(
+
+    45deg,
+
+    #b00020,
+
+    #ff1744,
+
+    #ff5252
+
+    );
+
+}
+
+
+
+#wish:active{
+
+    transform:scale(.9);
+
+}
+
+
+
+/* تأثير عند إطفاء الشمعة */
+
+.candle.off .flame{
+
+    display:none;
+
+}
+
+
+
+/* شاشة صغيرة للموبايل */
+
+@media(max-width:700px){
+
+
+    .title{
+
+        font-size:38px;
+
+    }
+
+
+    .intro h2{
+
+        font-size:32px;
+
+    }
+
+
+    .intro h3{
+
+        font-size:25px;
+
+    }
+
+
+    .glass{
+
+        padding:25px;
+
+    }
+
+
+    .glass h1{
+
+        font-size:30px;
+
+    }
+
+
+    .typing{
+
+        font-size:19px;
+
+    }
+
+
+    #finalMessage h1{
+
+        font-size:32px;
+
+    }
+
+
+    #finalMessage p{
+
+        font-size:20px;
+
+    }
+
+
+    .cake{
+
+        transform:scale(.8);
+
+        margin-top:30px;
+
+    }
+
+
+}
+
+
+
+@media(max-width:400px){
+
+
+    button{
+
+        padding:15px 30px;
+
+        font-size:18px;
+
+    }
+
+
+    .cake{
+
+        transform:scale(.65);
+
+    }
+
+
+}
+
+
+
+/* تأثير اللمعة الذهبية */
+
+.gold{
+
+    color:#ffd700;
+
+    text-shadow:
+
+    0 0 5px gold,
+
+    0 0 20px gold;
+
+}
+
+
+
+/* حركة بطيئة للصفحة */
+
+body{
+
+    animation:
+
+    pageGlow 6s infinite alternate;
+
+}
+
+
+
+@keyframes pageGlow{
+
+    from{
+
+        filter:
+        brightness(1);
+
+    }
+
+
+    to{
+
+        filter:
+        brightness(1.15);
+
+    }
+
+}
+
+/* تأثير سقوط القلوب بشكل ناعم */
+
+.floating-heart{
+
+    position:fixed;
+
+    top:-50px;
+
+    color:#ff1744;
+
+    font-size:25px;
+
+    animation:
+    fall linear forwards;
+
+    z-index:3;
+
+    pointer-events:none;
+
+}
+
+
+@keyframes fall{
+
+    0%{
+
+        transform:
+        translateY(0)
+        rotate(0deg);
+
+        opacity:1;
+
+    }
+
+
+    100%{
+
+        transform:
+        translateY(120vh)
+        rotate(720deg);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/* لمعان العنوان */
+
+.title::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    background:
+
+    linear-gradient(
+
+    120deg,
+
+    transparent,
+
+    rgba(255,255,255,.8),
+
+    transparent
+
+    );
+
+    top:0;
+
+    left:-100%;
+
+    animation:
+
+    shine 4s infinite;
+
+}
+
+
+@keyframes shine{
+
+    0%{
+
+        left:-100%;
+
+    }
+
+    20%{
+
+        left:100%;
+
+    }
+
+    100%{
+
+        left:100%;
+
+    }
+
+}
+
+
+
+/* جعل الكيكه تنبض */
+
+.cake1{
+
+    animation:
+
+    cakePulse 3s infinite;
+
+}
+
+
+@keyframes cakePulse{
+
+    0%,100%{
+
+        transform:
+
+        translateX(-50%)
+        scale(1);
+
+    }
+
+
+    50%{
+
+        transform:
+
+        translateX(-50%)
+        scale(1.05);
+
+    }
+
+}
+
+
+
+/* تأثير عند فتح المفاجأة */
+
+.opened{
+
+    animation:
+
+    openAnimation 1.5s;
+
+}
+
+
+@keyframes openAnimation{
+
+    0%{
+
+        transform:
+        scale(.5);
+
+        opacity:0;
+
+    }
+
+
+    100%{
+
+        transform:
+        scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+/* ضبط الـ canvas */
+
+#fireworks{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:10;
+
+}
+
+
+
+/* منع تحديد النص */
+
+body{
+
+    user-select:none;
+
+}
+
+
+
+/* شكل الرابط لو أضفت الأغنية */
+
+.music-btn{
+
+    display:inline-block;
+
+    margin-top:20px;
+
+    padding:15px 35px;
+
+    border-radius:40px;
+
+    background:#ffd700;
+
+    color:#000;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+}
+
+
+
+.music-btn:hover{
+
+    background:white;
+
+    transform:scale(1.1);
+
+}
